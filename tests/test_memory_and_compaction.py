@@ -7,7 +7,10 @@ from pathlib import Path
 
 from google.genai import types
 
-from data_ai_coach.memory.async_consolidator import AsyncMemoryConsolidator, extract_learning_signals
+from data_ai_coach.memory.async_consolidator import (
+    AsyncMemoryConsolidator,
+    extract_learning_signals,
+)
 from data_ai_coach.memory.compaction import (
     build_context_cache_config,
     build_events_compaction_config,

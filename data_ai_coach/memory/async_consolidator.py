@@ -9,7 +9,12 @@ from typing import Any
 from data_ai_coach.memory.knowledge_store import PersistentKnowledgeStore
 from data_ai_coach.observability.logging_config import get_structured_logger
 from data_ai_coach.observability.pii_redaction import redact_text
-from data_ai_coach.schemas.models import DataAiDomain, LearnerRole, LearnerSkillProfile, SkillLevel
+from data_ai_coach.schemas.models import (
+    DataAiDomain,
+    LearnerRole,
+    LearnerSkillProfile,
+    SkillLevel,
+)
 
 logger = get_structured_logger("memory.async_consolidator")
 

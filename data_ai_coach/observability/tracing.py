@@ -25,7 +25,10 @@ def configure_tracing(
     global _TRACING_CONFIGURED
 
     current_provider = trace.get_tracer_provider()
-    if _TRACING_CONFIGURED and isinstance(current_provider, TracerProvider) and exporter is None:
+    if isinstance(current_provider, TracerProvider):
+        if exporter is not None:
+            current_provider.add_span_processor(SimpleSpanProcessor(exporter))
+        _TRACING_CONFIGURED = True
         return current_provider
 
     resource = Resource.create({"service.name": service_name, "service.version": "1.0.0"})
