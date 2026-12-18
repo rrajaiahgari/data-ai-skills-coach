@@ -1,0 +1,38 @@
+apiVersion: agents.cloud.google.com/v1beta1
+kind: AgentApplication
+metadata:
+  name: data-ai-skills-coach
+  version: 1.0.0
+  description: >
+    Synthetic multi-agent Data & AI Skills Coach providing grounded answers,
+    hands-on Data+AI code examples, curated industry news briefings,
+    critique-refined next-steps roadmaps, and HITL-gated training enrollments.
+spec:
+  runtime:
+    framework: google-adk
+    pythonVersion: "3.11"
+    entrypoint: data_ai_coach.agent:app
+    rootAgent: data_ai_coach.agent:root_agent
+  models:
+    fastResearch: gemini-2.5-flash-lite
+    balancedOrchestration: gemini-2.5-flash
+    deepReasoning: gemini-2.5-pro
+  capabilities:
+    resumableWorkflows: true
+    humanInTheLoop: true
+    persistentSessions: true
+    memoryBank: true
+    contextCompaction: true
+    openTelemetryTracing: true
+  deployment:
+    target: vertex-agent-engine
+    region: us-central1
+    serviceAccountRef: infra/terraform/outputs.tf#agent_service_account_email
+    stagingBucketRef: infra/terraform/outputs.tf#staging_bucket_url
+    envFromSecrets:
+      - name: GEMINI_API_KEY
+        secretId: gemini-api-key
+  evaluation:
+    goldenEvalSet: evals/data_ai_coach.evalset.json
+    config: evals/test_config.json
+    offlineCommand: uv run python -m evals.run_evals
